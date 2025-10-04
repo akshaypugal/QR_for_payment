@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UPI Payment QR Code Generator</title>
+    <style>
+        .error {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>Amount (₹)</p>
+        <input type="text" placeholder="Enter amount" id="qrtext">
+        <div class="imgBox" id="imgBox">
+            <img src="" alt="QR Code" id="qrImage">
+        </div>
+        <button onclick="generate()">Generate QR Code</button>
+    </div>
+
+    <script>
+        const qrtext = document.getElementById("qrtext");
+        const qrImage = document.getElementById("qrImage");
+        const imgBox = document.getElementById("imgBox");
+
+        const generate = () => {
+            const amount = qrtext.value.trim();
+
+            if (amount.length > 0 && !isNaN(amount)) {
+                // Call the servlet to generate UPI QR code
+                qrImage.src = `Payment?amount=${encodeURIComponent(amount)}`;
+                imgBox.style.display = "block";
+            } else {
+                qrtext.classList.add("error");
+                setTimeout(() => qrtext.classList.remove("error"), 1000);
+            }
+        };
+    </script>
+</body>
+</html>
